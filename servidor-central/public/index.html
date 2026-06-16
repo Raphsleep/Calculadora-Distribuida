@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Distribuída</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard de Status dos Microserviços -->
+        <div class="status-panel">
+            <h2>Status dos Serviços</h2>
+            <div class="status-grid">
+                <div class="status-item" id="status-soma">
+                    <span class="status-dot offline"></span>
+                    <span class="status-label">Soma (3001)</span>
+                </div>
+                <div class="status-item" id="status-subtracao">
+                    <span class="status-dot offline"></span>
+                    <span class="status-label">Subtração (3002)</span>
+                </div>
+                <div class="status-item" id="status-multiplicacao">
+                    <span class="status-dot offline"></span>
+                    <span class="status-label">Multiplicação (3003)</span>
+                </div>
+                <div class="status-item" id="status-divisao">
+                    <span class="status-dot offline"></span>
+                    <span class="status-label">Divisão (3004)</span>
+                </div>
+            </div>
+            <div class="status-footer">
+                <button id="btn-atualizar-status" onclick="verificarStatus()">Atualizar Status</button>
+            </div>
+        </div>
+
+        <!-- Calculadora Principal -->
+        <div class="calculadora">
+            <div class="calc-header">
+                <h1>Calculadora Distribuída</h1>
+                <p>Processamento modular através de microserviços Node.js</p>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label for="num1">Operando A</label>
+                    <input type="number" id="num1" placeholder="0.00" step="any">
+                </div>
+                <div class="input-wrapper">
+                    <label for="num2">Operando B</label>
+                    <input type="number" id="num2" placeholder="0.00" step="any">
+                </div>
+            </div>
+            
+            <div class="botoes-grid">
+                <button class="btn-op soma" onclick="calcular('soma')" title="Somar">
+                    <span class="op-symbol">+</span>
+                    <span class="op-text">Somar</span>
+                </button>
+                <button class="btn-op subtracao" onclick="calcular('subtracao')" title="Subtrair">
+                    <span class="op-symbol">-</span>
+                    <span class="op-text">Subtrair</span>
+                </button>
+                <button class="btn-op multiplicacao" onclick="calcular('multiplicacao')" title="Multiplicar">
+                    <span class="op-symbol">×</span>
+                    <span class="op-text">Multiplicar</span>
+                </button>
+                <button class="btn-op divisao" onclick="calcular('divisao')" title="Dividir">
+                    <span class="op-symbol">÷</span>
+                    <span class="op-text">Dividir</span>
+                </button>
+            </div>
+
+            <div class="resultado-container">
+                <div class="resultado-label">Resultado da Operação</div>
+                <div class="resultado-value" id="resultado">-</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

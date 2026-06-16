@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  servidor-central:
+    build: ./servidor-central
+    ports:
+      - "8080:3000"
+    environment:
+      SOMA_URL: http://servico-soma:3001
+      SUBTRACAO_URL: http://servico-subtracao:3002
+      MULTIPLICACAO_URL: http://servico-multiplicacao:3003
+      DIVISAO_URL: http://servico-divisao:3004
+    depends_on:
+      - servico-soma
+      - servico-subtracao
+      - servico-multiplicacao
+      - servico-divisao
+
+  servico-soma:
+    build: ./servico-soma
+    ports:
+      - "3001:3001"
+
+  servico-subtracao:
+    build: ./servico-subtracao
+    ports:
+      - "3002:3002"
+
+  servico-multiplicacao:
+    build: ./servico-multiplicacao
+    ports:
+      - "3003:3003"
+
+  servico-divisao:
+    build: ./servico-divisao
+    ports:
+      - "3004:3004"
